@@ -1,0 +1,50 @@
+[
+  {
+    "id": "chapter1_1",
+    "chapter": 1,
+    "order": 1,
+    "title": "春",
+    "author": "朱自清",
+    "charCount": 231
+  },
+  {
+    "id": "chapter1_2",
+    "chapter": 1,
+    "order": 2,
+    "title": "济南的冬天",
+    "author": "老舍",
+    "charCount": 277
+  },
+  {
+    "id": "chapter1_3",
+    "chapter": 1,
+    "order": 3,
+    "title": "从百草园到三味书屋",
+    "author": "鲁迅",
+    "charCount": 268
+  },
+  {
+    "id": "chapter1_4",
+    "chapter": 1,
+    "order": 4,
+    "title": "落花生",
+    "author": "许地山",
+    "charCount": 333
+  },
+  {
+    "id": "chapter2_1",
+    "chapter": 2,
+    "order": 1,
+    "title": "背影",
+    "author": "朱自清",
+    "charCount": 273
+  },
+  {
+    "id": "chapter2_2",
+    "chapter": 2,
+    "order": 2,
+    "title": "故都的秋",
+    "author": "郁达夫",
+    "charCount": 217
+  }
+]
