@@ -104,7 +104,7 @@ function handleBack() {
         <button class="danger-btn" @click="showConfirm = true">清除</button>
       </div>
       <div class="setting-row">
-        <span class="setting-label">关于普话通</span>
+        <span class="setting-label">关于萌鼠练打字</span>
         <button class="link-btn" @click="showAbout = true">查看</button>
       </div>
     </section>
@@ -126,10 +126,10 @@ function handleBack() {
     <Teleport to="body">
       <div v-if="showAbout" class="modal-overlay" @click.self="showAbout = false">
         <div class="about-dialog">
-          <h3>关于普话通</h3>
+          <h3>关于萌鼠练打字</h3>
           <p class="about-version">v1.0.0 MVP</p>
           <p class="about-desc">
-            普话通是一款普通话学习与发音练习工具。<br>
+            萌鼠练打字是一款普通话学习与发音练习工具。<br>
             通过打字（肌肉记忆）+ 耳听（TTS）+ 嘴读（录音对比），<br>
             帮助你提升普通话水平。
           </p>

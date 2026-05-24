@@ -78,7 +78,7 @@ function handleArticleClick(articleId, status) {
   <div class="home-page">
     <header class="home-header">
       <div>
-        <h1 class="home-title">普话通</h1>
+        <h1 class="home-title">萌鼠练打字</h1>
         <p class="home-subtitle">边打字 · 边学普通话</p>
       </div>
       <button class="settings-btn" @click="router.push('/settings')">⚙️ 设置</button>
