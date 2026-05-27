@@ -7,6 +7,7 @@ import { useTyping } from '../composables/useTyping.js'
 import { useTTS } from '../composables/useTTS.js'
 import { useTimer } from '../composables/useTimer.js'
 import { useProgress } from '../composables/useProgress.js'
+import { articleIdToFilename, isLastArticle } from '../utils/article.js'
 
 const props = defineProps({
   articleId: { type: String, required: true }
@@ -133,18 +134,6 @@ onUnmounted(() => {
   }
 })
 
-function articleIdToFilename(id) {
-  const map = {
-    chapter1_1: 'chapter1_1-chun.json',
-    chapter1_2: 'chapter1_2-jinan.json',
-    chapter1_3: 'chapter1_3-baicaoyuan.json',
-    chapter1_4: 'chapter1_4-luohuasheng.json',
-    chapter2_1: 'chapter2_1-beiying.json',
-    chapter2_2: 'chapter2_2-gudu.json'
-  }
-  return map[id] || `${id}.json`
-}
-
 function onInput(e) {
   if (typing.isComposing.value) return
   e.target.value = typing.processInput(e.target.value) || ''
@@ -193,9 +182,7 @@ function handleGoHome() {
   router.push('/')
 }
 
-const hasNextArticle = computed(() => {
-  return props.articleId !== 'chapter2_2'
-})
+const hasNextArticle = computed(() => !isLastArticle(props.articleId))
 </script>
 
 <template>
@@ -236,6 +223,7 @@ const hasNextArticle = computed(() => {
           ref="inputRef"
           type="text"
           class="ghost-input"
+          aria-label="打字输入"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
@@ -243,7 +231,7 @@ const hasNextArticle = computed(() => {
           @input="onInput"
           @compositionstart="onCompositionStart"
           @compositionend="onCompositionEnd"
-          @blur="() => { setTimeout(() => { if (document.visibilityState === 'visible') inputRef?.focus() }, 100) }"
+          @blur="() => { setTimeout(() => { if (document.visibilityState === 'visible') inputRef.value?.focus() }, 100) }"
         />
         <div v-if="elapsed === 0 && typing.charIndex.value === 0" class="click-hint">
           👆 点击此处开始打字

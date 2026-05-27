@@ -9,14 +9,15 @@ const { getArticleState, initArticle } = useProgress()
 
 const articles = ref([])
 const loading = ref(true)
+const loadError = ref(false)
 
 onMounted(async () => {
   try {
     const resp = await fetch('/data/index.json')
+    if (!resp.ok) throw new Error('Load failed')
     articles.value = await resp.json()
   } catch {
-    // fallback with empty
-    articles.value = []
+    loadError.value = true
   }
   loading.value = false
 })
@@ -86,6 +87,11 @@ function handleArticleClick(articleId, status) {
 
     <div v-if="loading" class="loading">
       <div v-for="i in 6" :key="i" class="skeleton-item" />
+    </div>
+
+    <div v-else-if="loadError" class="error-area">
+      <p>文章列表加载失败，请检查网络后重试</p>
+      <button class="retry-btn" @click="router.go(0)">重试</button>
     </div>
 
     <template v-else>
@@ -192,6 +198,33 @@ function handleArticleClick(articleId, status) {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-secondary);
   animation: pulse-warning 1.5s ease-in-out infinite;
+}
+
+.error-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text-secondary);
+  gap: 16px;
+}
+
+.error-area p {
+  font-size: 15px;
+}
+
+.retry-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.15s var(--transition-curve);
+}
+
+.retry-btn:hover {
+  background: var(--primary-hover);
 }
 
 .all-done {

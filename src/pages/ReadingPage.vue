@@ -7,6 +7,7 @@ import { useRecorder } from '../composables/useRecorder.js'
 import { useTTS } from '../composables/useTTS.js'
 import { useTimer } from '../composables/useTimer.js'
 import { useProgress } from '../composables/useProgress.js'
+import { articleIdToFilename, isLastArticle } from '../utils/article.js'
 
 const props = defineProps({
   articleId: { type: String, required: true }
@@ -30,8 +31,6 @@ const { getArticleState, initArticle, completeReading, addReadCount } = useProgr
 const readCount = ref(0)
 const timerWarning = ref(false)
 const remaining = ref(0)
-const timeoutId = ref(null)
-
 const chars = computed(() => article.value?.content.split('') || [])
 const pinyinArr = computed(() => article.value?.pinyin || [])
 const tips = computed(() => article.value?.tips || [])
@@ -109,9 +108,7 @@ function handleNext() {
   router.push('/')
 }
 
-const hasNextArticle = computed(() => {
-  return props.articleId !== 'chapter2_2'
-})
+const hasNextArticle = computed(() => !isLastArticle(props.articleId))
 
 function handleHome() {
   if (resultType.value === 'reading-complete') {
@@ -124,18 +121,6 @@ function handleKeydown(e) {
   if (e.key === 'Escape') {
     handleHome()
   }
-}
-
-function articleIdToFilename(id) {
-  const map = {
-    chapter1_1: 'chapter1_1-chun.json',
-    chapter1_2: 'chapter1_2-jinan.json',
-    chapter1_3: 'chapter1_3-baicaoyuan.json',
-    chapter1_4: 'chapter1_4-luohuasheng.json',
-    chapter2_1: 'chapter2_1-beiying.json',
-    chapter2_2: 'chapter2_2-gudu.json'
-  }
-  return map[id] || `${id}.json`
 }
 
 onMounted(async () => {
@@ -162,7 +147,6 @@ onUnmounted(() => {
   stopTTS()
   stop()
   resetRecorder()
-  if (timeoutId.value) clearInterval(timeoutId.value)
 })
 </script>
 
